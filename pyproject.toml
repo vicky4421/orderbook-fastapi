@@ -17,11 +17,18 @@ dependencies = [
 ]
 
 [project.scripts]
-orderbook-fastapi = "orderbook_fastapi:main"
+orderbook-fastapi = "app:main"
 
 [build-system]
 requires = ["uv_build>=0.12.11,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = "src"
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 
 [dependency-groups]
 dev = [
