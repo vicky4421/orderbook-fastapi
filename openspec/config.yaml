@@ -9,6 +9,12 @@ schema: spec-driven
 #     Designs and tasks must cover Windows, macOS, and Linux
 #     Write all artifacts in Spanish
 
+context: |
+  Tech stack: Python 3.13, FastAPI, Pydantic v2, PyJWT, pwdlib (Argon2), pytest, httpx (AsyncClient).
+  Package manager: uv (run commands with `uv run ...`).
+  Architecture: Layered FastAPI (app/api/v1 routers -> app/services -> app/repositories -> app/schemas).
+  Testing rule: Strict Red-Green-Revert TDD with saved terminal logs in evidence/.
+
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 # Example:
