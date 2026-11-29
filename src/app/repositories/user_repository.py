@@ -13,19 +13,21 @@ class InMemoryUserRepository:
         self._users: dict[str, dict] = {}
         self._lock = threading.Lock()
 
-    def get_by_username(self, username: str) -> dict | None:
+    async def get_by_username(self, username: str) -> dict | None:
         """
         Retrieve a user by username (case-insensitive lookup).
         """
+        # Lock is synchronous, but we wrap it in an async method for API consistency
         with self._lock:
             return self._users.get(username.lower())
 
-    def create(self, user_data: dict) -> dict:
+    async def create(self, user_data: dict, password_hash: str) -> dict:
         """
         Persist a new user record with generated ID and timestamps.
 
         Args:
-            user_data: Dict containing user fields including 'password_hash'.
+            user_data: Dict containing user fields.
+            password_hash: The hashed password.
 
         Returns:
             The created user record including 'id', 'created_at', and 'updated_at'.
@@ -40,7 +42,8 @@ class InMemoryUserRepository:
             user_record = {
                 **user_data,
                 "id": user_id,
-                "username": username,  # Ensure stored username is also normalized
+                "username": username,
+                "password_hash": password_hash,
                 "created_at": now,
                 "updated_at": now,
             }
